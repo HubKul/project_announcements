@@ -1,0 +1,638 @@
+/* --- 1. Import Czcionek (Google Fonts) --- */
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@500;700&display=swap');
+
+/* --- 2. Globalne Ustawienia --- */
+body {
+    font-family: 'Open Sans', sans-serif;
+    line-height: 1.6;
+    background-color: #f8f9fa;
+    color: #444;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+    color: #2c3e50;
+    margin-top: 0;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    flex: 1; /* Wypycha stopkę na dół */
+}
+
+a {
+    color: #3498db;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: #1d6fa5;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+/* --- 3. Nowoczesna Nawigacja (Header) --- */
+nav {
+    background: #2c3e50; /* Ciemny granat */
+    color: white;
+    padding: 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    width: 100%;
+}
+
+.nav-container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex; /* Flexbox układa elementy obok siebie */
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+
+.nav-logo {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+.nav-logo:hover {
+    color: #ecf0f1;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center; /* Centruje linki w pionie */
+    gap: 20px;
+}
+
+.nav-links a {
+    color: rgba(255,255,255,0.8);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 8px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    color: white;
+    background-color: rgba(255,255,255,0.1);
+}
+
+/* Wyróżniony przycisk w menu */
+.nav-btn-highlight {
+    background-color: #3498db;
+    color: white !important;
+    padding: 8px 18px !important;
+    border-radius: 20px !important;
+}
+
+.nav-btn-highlight:hover {
+    background-color: #2980b9 !important;
+}
+
+/* --- 4. Formularze --- */
+form {
+    max-width: 600px;
+    margin: 20px auto; 
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    font-family: 'Open Sans', sans-serif;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.25);
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.form-button {
+    background-color: #3498db;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+    width: 100%;
+    font-weight: 600;
+}
+
+.form-button:hover {
+    background-color: #2980b9;
+}
+
+/* --- 5. Komunikaty błędów / sukcesu --- */
+.errors, .success {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    border: 1px solid;
+    max-width: 600px; 
+    margin: 20px auto;
+}
+.errors {
+    color: #721c24;
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+}
+.errors ul {
+    margin: 0;
+    padding-left: 20px;
+}
+.success {
+    color: #155724;
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+}
+
+/* --- 6. Tabele (Moje ogłoszenia) --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    background: #fff;
+}
+
+table th, table td {
+    border: 1px solid #dee2e6;
+    padding: 12px;
+    text-align: left;
+}
+
+table th {
+    background-color: #e9ecef;
+    font-weight: 600;
+}
+
+table tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+table img {
+    max-height: 50px;
+    border-radius: 3px;
+}
+
+/* --- 7. Lista Ogłoszeń (Karty) --- */
+.announcement-box {
+    display: flex;
+    background: #fff;
+    border: 1px solid #e1e4e8;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    overflow: hidden;
+}
+
+.announcement-box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    border-color: #3498db;
+}
+
+.announcement-box img {
+    width: 180px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-right: 25px;
+    flex-shrink: 0;
+}
+
+.announcement-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.announcement-content h3 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-size: 1.25rem;
+}
+
+.announcement-content h3 a {
+    color: #2c3e50;
+}
+
+.announcement-content h3 a:hover {
+    color: #3498db;
+}
+
+.announcement-content small {
+    color: #7f8c8d;
+    margin-bottom: 12px;
+    display: block;
+    font-size: 0.85rem;
+}
+
+.announcement-price {
+    margin-top: auto;
+    font-size: 1.4em;
+    font-weight: 700;
+    color: #27ae60;
+    text-align: right;
+}
+
+/* --- 8. Szczegóły Ogłoszenia --- */
+.detail-img {
+    text-align: center;
+    margin-bottom: 30px;
+    background: #f1f1f1;
+    padding: 20px;
+    border-radius: 8px;
+}
+.detail-img img {
+    max-width: 100%;
+    max-height: 500px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.detail-price {
+    font-size: 2.5em;
+    font-weight: 700;
+    color: #27ae60;
+    padding: 20px 0;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 25px;
+}
+
+.detail-meta {
+    font-style: italic;
+    color: #7f8c8d;
+    margin-bottom: 25px;
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 5px;
+    border-left: 4px solid #3498db;
+}
+
+.detail-description {
+    line-height: 1.8;
+    font-size: 1.1em;
+    margin-bottom: 30px;
+}
+
+.detail-actions {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+.detail-actions a {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 5px;
+    margin-right: 10px;
+    font-weight: 600;
+    text-decoration: none;
+}
+.detail-actions .edit { background-color: #f39c12; color: white; }
+.detail-actions .edit:hover { background-color: #e67e22; }
+
+.detail-actions .delete { background-color: #e74c3c; color: white; }
+.detail-actions .delete:hover { background-color: #c0392b; }
+
+/* --- 9. Stopka (Footer) --- */
+footer {
+    background: #2c3e50;
+    color: #bdc3c7;
+    text-align: center;
+    padding: 25px 0;
+    margin-top: auto;
+    font-size: 0.9rem;
+    border-top: 5px solid #34495e;
+}
+
+/* --- Pasek Kategorii (lista.php) --- */
+.category-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.category-link {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: #e9ecef;
+    color: #495057;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.category-link:hover {
+    background-color: #dee2e6;
+    color: #212529;
+    transform: translateY(-1px);
+}
+
+/* Styl dla aktywnej kategorii */
+.category-link.active {
+    background-color: #3498db;
+    color: white;
+    box-shadow: 0 2px 5px rgba(52, 152, 219, 0.3);
+}
+
+/* --- Wyszukiwarka i Paginacja (lista.php) --- */
+.search-container {
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: flex-end; /* Przesuń na prawo */
+}
+
+.search-form {
+    display: flex;
+    gap: 10px;
+    max-width: 400px;
+    width: 100%;
+}
+
+.search-form input {
+    flex-grow: 1;
+    margin-bottom: 0; /* Resetujemy margines formularza */
+}
+
+.search-form button {
+    width: auto;
+    margin-bottom: 0;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 40px;
+}
+
+.page-link {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: white;
+    color: #333;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.page-link:hover {
+    background: #f1f1f1;
+    border-color: #ccc;
+}
+
+.page-link.active {
+    background: #3498db;
+    color: white;
+    border-color: #3498db;
+}
+
+/* --- Przycisk kontaktu (szczegoly.php) --- */
+.contact-box {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.btn-contact {
+    display: inline-block;
+    background-color: #27ae60; /* Zielony kolor */
+    color: white;
+    padding: 12px 25px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 30px; /* Mocno zaokrąglony */
+    text-decoration: none;
+    transition: background-color 0.3s, transform 0.2s;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.btn-contact:hover {
+    background-color: #219150;
+    transform: translateY(-2px);
+    color: white;
+}
+
+/* --- Pasek narzędzi (Sortowanie) --- */
+.toolbar {
+    display: flex;
+    justify-content: space-between; /* Rozsuwa elementy: Ilość wyników <-> Sortowanie */
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.sort-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sort-form select {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: white;
+    cursor: pointer;
+    font-family: 'Open Sans', sans-serif;
+}
+
+.results-count {
+    color: #777;
+    font-size: 0.9rem;
+}
+
+/* --- Siła hasła (Rejestracja) --- */
+#password-strength {
+    font-size: 0.85rem;
+    margin-top: 5px;
+    font-weight: 600;
+    min-height: 1.2em; /* Rezerwuje miejsce, żeby formularz nie skakał */
+    transition: color 0.3s;
+}
+
+.strength-short { color: #dc3545; } /* Czerwony (za krótkie) */
+.strength-weak  { color: #e67e22; } /* Pomarańczowy (słabe) */
+.strength-good  { color: #27ae60; } /* Zielony (dobre) */
+
+/* --- Przycisk PDF --- */
+.btn-pdf {
+    display: inline-block;
+    background-color: #e74c3c; /* Czerwony kolor PDF */
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.btn-pdf:hover {
+    background-color: #c0392b;
+    color: white;
+}
+
+/* =========================================
+   RESPONSYWNOŚĆ (RWD) - WERSJE MOBILNE
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    /* 1. Kontener */
+    .container {
+        width: 95%; /* Szerszy na małym ekranie */
+        padding: 15px;
+        margin: 10px auto;
+    }
+
+    /* 2. Nawigacja (Menu) */
+    .nav-container {
+        flex-direction: column; /* Układ pionowy */
+        height: auto; /* Wysokość automatyczna, bo elementy się piętrują */
+        padding: 15px 0;
+    }
+
+    .nav-links {
+        flex-direction: column; /* Linki jeden pod drugim */
+        width: 100%;
+        margin-top: 15px;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .nav-links a {
+        display: block; /* Linki na całą szerokość */
+        padding: 10px;
+        background-color: rgba(255,255,255,0.05); /* Lekkie tło dla odróżnienia */
+    }
+
+    /* 3. Karty ogłoszeń (Lista) */
+    .announcement-box {
+        flex-direction: column; /* Zdjęcie nad tekstem */
+    }
+
+    .announcement-box img {
+        width: 100%; /* Zdjęcie na całą szerokość */
+        height: 200px; /* Stała wysokość */
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+
+    .announcement-content {
+        width: 100%;
+    }
+
+    .announcement-price {
+        text-align: left; /* Cena do lewej */
+        margin-top: 15px;
+    }
+
+    /* 4. Pasek narzędzi (Sortowanie i licznik) */
+    .toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .sort-form, .sort-form select {
+        width: 100%; /* Select na całą szerokość */
+    }
+
+    /* 5. Wyszukiwarka i Paginacja */
+    .search-container {
+        display: block;
+    }
+    
+    .search-form {
+        flex-direction: column; /* Input nad przyciskiem */
+    }
+
+    .search-form input {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .search-form button {
+        width: 100%;
+    }
+
+    .pagination {
+        flex-wrap: wrap; /* Zawijanie numerków stron jeśli się nie mieszczą */
+    }
+
+    /* 6. Formularze (Logowanie, Dodawanie) */
+    form {
+        width: 100%;
+    }
+
+    /* 7. Tabele (Moje ogłoszenia) - przewijanie poziome */
+    table {
+        display: block;
+        overflow-x: auto; /* Dodaje pasek przewijania jeśli tabela jest za szeroka */
+        white-space: nowrap;
+    }
+
+    /* 8. Szczegóły ogłoszenia */
+    .detail-actions a {
+        display: block;
+        margin-bottom: 10px;
+        margin-right: 0;
+        text-align: center;
+    }
+}
